@@ -1,0 +1,63 @@
+1. Tools Used
+
+imgconceal.exe
+
+A command-line steganography tool.
+
+Used to hide files inside images (PNG, JPG, etc.) with optional password protection.
+
+Can also extract hidden files using the same password.
+
+GIFShuff.exe
+
+Another steganography tool, specialized for GIF images.
+
+Used here to hide/extract text messages inside GIFs with password protection.
+
+Supports both hiding messages in GIF frames and extracting them.
+
+Python Libraries
+
+Tkinter & ttk → GUI creation for user-friendly interface.
+
+subprocess → Execute external tools (imgconceal and GIFShuff) from Python.
+
+struct & zlib → Low-level binary data handling for PNG comments.
+
+os → File and folder path handling.
+
+messagebox & filedialog → User interaction for errors, messages, and file/folder selection.
+
+2. Techniques Implemented
+
+File Hiding (imgconceal)
+
+Embeds any file into an image without visibly changing it.
+
+Requires a password to encrypt and extract the hidden file.
+
+Text Hiding in GIFs (GIFShuff)
+
+Embeds messages inside GIF frames using the tool’s command-line encryption.
+
+Can extract the text back using the correct password.
+
+PNG Comment Hiding
+
+Directly modifies the tEXt chunk of PNG files.
+
+Stores secret text in a comment field without affecting image display.
+
+Extracts text by reading the PNG chunks and decoding the Comment keyword.
+
+Password Protection
+
+Both imgconceal and GIFShuff methods use a password to encrypt hidden content.
+
+Protects against unauthorized access to hidden data.
+
+GUI Integration
+
+Users can select files, folders, and enter passwords.
+
+Provides a professional interface to hide/extract data without using the command line directly.
