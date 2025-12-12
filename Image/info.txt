@@ -8,6 +8,8 @@ Used to hide files inside images (PNG, JPG, etc.) with optional password protect
 
 Can also extract hidden files using the same password.
 
+
+
 GIFShuff.exe
 
 Another steganography tool, specialized for GIF images.
@@ -15,6 +17,8 @@ Another steganography tool, specialized for GIF images.
 Used here to hide/extract text messages inside GIFs with password protection.
 
 Supports both hiding messages in GIF frames and extracting them.
+
+
 
 Python Libraries
 
@@ -26,38 +30,17 @@ struct & zlib → Low-level binary data handling for PNG comments.
 
 os → File and folder path handling.
 
+
 messagebox & filedialog → User interaction for errors, messages, and file/folder selection.
+
 
 2. Techniques Implemented
 
-File Hiding (imgconceal)
+Image File Hiding (via imgconceal): Likely uses Least Significant Bit (LSB) substitution, where the least important bits of pixel values in the image are replaced with bits from the secret file. This is a spatial domain technique common for images. It supports hiding entire files (not just text) and uses password-based encryption for added security.
 
-Embeds any file into an image without visibly changing it.
 
-Requires a password to encrypt and extract the hidden file.
 
-Text Hiding in GIFs (GIFShuff)
+GIF Palette Shuffling (via GIFSHUF): Hides text by shuffling the color palette entries in a GIF image. GIFs use a limited color table (up to 256 colors), and this technique rearranges the palette to encode data without altering the visual appearance much. It's a transform domain technique specific to indexed-color images like GIFs, with password protection.
 
-Embeds messages inside GIF frames using the tool’s command-line encryption.
 
-Can extract the text back using the correct password.
-
-PNG Comment Hiding
-
-Directly modifies the tEXt chunk of PNG files.
-
-Stores secret text in a comment field without affecting image display.
-
-Extracts text by reading the PNG chunks and decoding the Comment keyword.
-
-Password Protection
-
-Both imgconceal and GIFShuff methods use a password to encrypt hidden content.
-
-Protects against unauthorized access to hidden data.
-
-GUI Integration
-
-Users can select files, folders, and enter passwords.
-
-Provides a professional interface to hide/extract data without using the command line directly.
+Metadata Hiding in PNG (Manual Implementation): Embeds text in the tEXt chunk of a PNG file, which is a metadata section for comments. This is not "true" pixel-based steganography but rather metadata steganography (hiding in file headers/structures). It's undetectable visually but can be found by inspecting file chunks. No password is used here; it's simple insertion.
