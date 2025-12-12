@@ -6,12 +6,15 @@ import base64
 from PIL import Image
 import numpy as np
 
+ZERO_WIDTH_SPACE = '​'  # U+200B
+ZERO_WIDTH_NON_JOINER = '‌' # U+200C
+SEPARATOR = ZERO_WIDTH_SPACE * 3 # Simple marker to separate message bits
 
 class SteganographyApp(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title("Steganography Tools")
-        self.geometry("800x600")
+        self.geometry("800x650") 
         self._build_ui()
 
     def _build_ui(self):
@@ -22,23 +25,22 @@ class SteganographyApp(tk.Tk):
         notebook = ttk.Notebook(container)
         notebook.pack(fill="both", expand=True)
 
-        # Create tabs for PDF, HTML, and LSB
+        # Create tabs for PDF, HTML, LSB, and ZW (Zero-Width)
         self.pdf_tab = ttk.Frame(notebook)
         self.html_tab = ttk.Frame(notebook)
         self.lsb_tab = ttk.Frame(notebook)
+        self.zw_tab = ttk.Frame(notebook) 
 
         notebook.add(self.pdf_tab, text="PDF Steganography")
         notebook.add(self.html_tab, text="HTML Steganography")
         notebook.add(self.lsb_tab, text="LSB Steganography")
+        notebook.add(self.zw_tab, text="ZW Steganography (Text)") 
 
-        # Add PDF Steganography UI to the pdf_tab
+        # Add UI to tabs
         self._build_pdf_ui(self.pdf_tab)
-
-        # Add HTML Steganography UI to the html_tab
         self._build_html_ui(self.html_tab)
-
-        # Add LSB Steganography UI to the lsb_tab
         self._build_lsb_ui(self.lsb_tab)
+        self._build_zw_ui(self.zw_tab) 
 
     # --- PDF Steganography UI ---
     def _build_pdf_ui(self, parent):
@@ -463,6 +465,178 @@ class SteganographyApp(tk.Tk):
         except Exception as e:
             self.extract_log_lsb.config(text=f"Error: {e}", foreground="red")
             messagebox.showerror("Error", str(e))
+
+
+    # --- ZW Steganography UI ---
+    def _browse_zw_cover_file(self):
+        """Allows user to select a text file as the cover."""
+        p = filedialog.askopenfilename(filetypes=[("Text Files", "*.txt")])
+        if p:
+            self.zw_cover_file_var.set(p)
+
+    def _browse_zw_stego_file(self):
+        """Allows user to select a text file for extraction."""
+        p = filedialog.askopenfilename(filetypes=[("Text Files", "*.txt")])
+        if p:
+            self.zw_stego_file_var.set(p)
+
+    def _build_zw_ui(self, parent):
+        hide_frame = ttk.LabelFrame(parent, text="Hide Message (Zero-Width)", padding=(10, 10))
+        hide_frame.pack(fill="x", padx=20, pady=(10, 5))
+
+        # Select Cover File
+        ttk.Label(hide_frame, text="Select Cover Text File:").grid(row=0, column=0, sticky="w", padx=(5, 10))
+        self.zw_cover_file_var = tk.StringVar()
+        ttk.Entry(hide_frame, textvariable=self.zw_cover_file_var, width=50).grid(row=0, column=1, padx=6)
+        ttk.Button(hide_frame, text="Browse", command=self._browse_zw_cover_file).grid(row=0, column=2)
+
+        ttk.Label(hide_frame, text="Enter Secret Message:").grid(row=1, column=0, sticky="w", pady=(8, 0), padx=(5, 10))
+        self.zw_secret_message = tk.StringVar()
+        ttk.Entry(hide_frame, textvariable=self.zw_secret_message, width=50).grid(row=1, column=1, padx=6, pady=(8, 0))
+
+        ttk.Button(hide_frame, text="HIDE MESSAGE", command=self._hide_zw_data, width=20).grid(
+            row=2, column=0, columnspan=3, pady=(10, 0)
+        )
+
+        self.hide_log_zw = ttk.Label(hide_frame, text="", foreground="green")
+        self.hide_log_zw.grid(row=3, column=0, columnspan=3, pady=(8, 0))
+
+        # Extraction UI
+        extract_frame = ttk.LabelFrame(parent, text="Extract Message (Zero-Width)", padding=(10, 10))
+        extract_frame.pack(fill="x", padx=20, pady=(15, 5))
+
+        # Select Stego File
+        ttk.Label(extract_frame, text="Select Stego Text File:").grid(row=0, column=0, sticky="w", padx=(5, 10))
+        self.zw_stego_file_var = tk.StringVar()
+        ttk.Entry(extract_frame, textvariable=self.zw_stego_file_var, width=50).grid(row=0, column=1, padx=6)
+        ttk.Button(extract_frame, text="Browse", command=self._browse_zw_stego_file).grid(row=0, column=2)
+
+
+        ttk.Button(extract_frame, text="EXTRACT MESSAGE", command=self._extract_zw_data, width=20).grid(
+            row=1, column=0, columnspan=3, pady=(10, 0)
+        )
+        
+        ttk.Label(extract_frame, text="Extracted Message:").grid(row=2, column=0, sticky="w", pady=(8, 0))
+        self.zw_extracted_message = tk.StringVar()
+        ttk.Entry(extract_frame, textvariable=self.zw_extracted_message, width=50, state='readonly').grid(row=2, column=1, padx=6, pady=(8, 0))
+
+        self.extract_log_zw = ttk.Label(extract_frame, text="", foreground="green")
+        self.extract_log_zw.grid(row=3, column=0, columnspan=3, pady=(8, 0))
+
+    # --- ZW Steganography Core Logic (CORRECTED) ---
+    def _encode_to_zw(self, binary_data):
+        """Converts binary string to Zero-Width characters."""
+        encoded = ''
+        for bit in binary_data:
+            if bit == '0':
+                encoded += ZERO_WIDTH_SPACE
+            elif bit == '1':
+                encoded += ZERO_WIDTH_NON_JOINER
+        return encoded
+
+    def _decode_from_zw(self, stego_text):
+        """Extracts binary string from Zero-Width characters."""
+        binary_data = ''
+        # We only care about ZW characters
+        for char in stego_text:
+            if char == ZERO_WIDTH_SPACE:
+                binary_data += '0'
+            elif char == ZERO_WIDTH_NON_JOINER:
+                binary_data += '1'
+        return binary_data
+
+    def _hide_zw_data(self):
+        cover_file_path = self.zw_cover_file_var.get().strip() 
+        secret_message = self.zw_secret_message.get().strip()
+        
+        if not cover_file_path or not secret_message:
+            messagebox.showerror("Error", "Please select a cover file and enter a secret message.")
+            return
+        
+        try:
+            # 1. Read cover text from the selected file
+            with open(cover_file_path, "r", encoding="utf-8") as f:
+                cover_text = f.read().strip()
+
+            # 2. Convert secret message to binary string
+            binary_message = ''.join(format(ord(char), '08b') for char in secret_message)
+            
+            # 3. Encode binary string using Zero-Width characters
+            encoded_zw = self._encode_to_zw(binary_message)
+            
+            # 4. CORRECTED: Insert the SEPARATOR before the hidden data
+            stego_text = cover_text + SEPARATOR + encoded_zw
+            
+            # 5. Save the result to a new file
+            output_path = filedialog.asksaveasfilename(defaultextension=".txt", filetypes=[("Text File", "*.txt")])
+            
+            if output_path:
+                with open(output_path, "w", encoding="utf-8") as f:
+                    f.write(stego_text)
+                
+                self.hide_log_zw.config(text=f"Message hidden successfully in new file → {output_path}", foreground="green")
+                messagebox.showinfo("Success", "Message hidden successfully!")
+
+        except Exception as e:
+            self.hide_log_zw.config(text=f"Error: {e}", foreground="red")
+            messagebox.showerror("Error", str(e))
+
+    def _extract_zw_data(self):
+        stego_file_path = self.zw_stego_file_var.get().strip()
+
+        if not stego_file_path:
+            messagebox.showerror("Error", "Please select the stego text file for extraction.")
+            return
+
+        try:
+            # Read the stego text from the selected file
+            with open(stego_file_path, "r", encoding="utf-8") as f:
+                stego_text = f.read() # Do not use .strip() here as it might remove the ZW characters if they are at the end
+
+            # 1. البحث عن SEPARATOR
+            separator_index = stego_text.find(SEPARATOR)
+            if separator_index == -1:
+                messagebox.showinfo("Info", "Separator not found. No hidden message detected.")
+                self.zw_extracted_message.set("")
+                return
+            
+            # 2. CORRECTED: استخراج كل شيء بعد نهاية الفاصل (وهو ما يمثل الأحرف المشفرة)
+            encoded_zw_sequence = stego_text[separator_index + len(SEPARATOR):] 
+            
+            # 3. التأكد من أننا نتعامل فقط مع أحرف ZW
+            # Note: We don't need to clean it if we trust our encoding/decoding, but keeping it ensures robustness.
+            zw_data_only = ''.join(c for c in encoded_zw_sequence if c == ZERO_WIDTH_SPACE or c == ZERO_WIDTH_NON_JOINER)
+            
+            if not zw_data_only:
+                messagebox.showinfo("Info", "No Zero-Width data found after the separator.")
+                self.zw_extracted_message.set("")
+                return
+                
+            # 4. Decode the Zero-Width data back to binary string
+            binary_message = self._decode_from_zw(zw_data_only)
+            
+            # 5. Convert binary string back to text
+            if len(binary_message) % 8 != 0:
+                # Truncate incomplete byte at the end
+                binary_message = binary_message[:-(len(binary_message) % 8)]
+
+            byte_array = [binary_message[i:i+8] for i in range(0, len(binary_message), 8)]
+            extracted_message = ''.join([chr(int(byte, 2)) for byte in byte_array])
+
+            if extracted_message:
+                self.zw_extracted_message.set(extracted_message)
+                self.extract_log_zw.config(text="Message extracted successfully!", foreground="green")
+                messagebox.showinfo("Success", f"Extracted Message: {extracted_message}")
+            else:
+                self.zw_extracted_message.set("")
+                self.extract_log_zw.config(text="No valid message extracted.", foreground="red")
+                messagebox.showinfo("Info", "No valid message extracted.")
+
+        except Exception as e:
+            self.extract_log_zw.config(text=f"Error: {e}", foreground="red")
+            messagebox.showerror("Error", str(e))
+
+
 
 
 if __name__ == "__main__":
