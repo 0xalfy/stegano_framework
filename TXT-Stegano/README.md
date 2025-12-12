@@ -33,6 +33,17 @@ Select the HTML file with the hidden file, and extract it to your chosen locatio
 Functionality:
 This tool lets you hide text messages inside an image using the Least Significant Bit (LSB) method. The hidden message can later be extracted from the image.
 
+4. 📝 ZW Steganography Tool (Zero-Width Text)
+Functionality: This tool enables you to hide an entire file (image, document, ZIP, etc.) within ordinary plain text. It utilizes Zero-Width Characters (invisible Unicode characters) to represent the binary data of the secret file, embedding this sequence into the cover text.
+
+Key Feature: It provides a high level of concealment as no visible changes or extra spaces appear in the text.
+
+How to Use:
+
+Hide File: Input the cover text, select the secret file, and save the stego text to a new TXT file.
+
+Extract File: Paste the stego text (the text containing the hidden file) into the extraction field. The tool will decode the invisible characters and save the original file at your chosen location.
+
 How to Use:
 
 Hide Message:
