@@ -1,0 +1,55 @@
+Project Name:
+Video Steganography GUI
+
+Description:
+A graphical program (Tkinter GUI) that hides and extracts secret text inside MP4 videos using three different methods.
+
+Supported Methods:
+
+Append Method:
+
+Opens the video file and text file.
+
+Appends the text after the video data with a marker (<<SECRET_START>>).
+
+Extraction searches for the marker and writes the text to a TXT file.
+
+LSB Method:
+
+Converts the text into bits.
+
+Hides bits in the least significant bit of each pixel in the video.
+
+Extraction converts bits back into text after finding the marker.
+
+Keeps video visually unchanged.
+
+Metadata Method:
+
+Hides text inside video metadata (comment field) using ffmpeg.
+
+Extraction reads metadata and retrieves the text after the marker.
+
+Features:
+
+Easy-to-use GUI with Tkinter.
+
+Allows selecting video and text file via file dialog.
+
+Lets the user choose the hiding method: Append, LSB, or Metadata.
+
+Shows success or warning messages using messagebox.
+
+Works with MP4 videos.
+
+Easily extendable to add more hiding methods.
+
+Libraries Used:
+
+Tkinter: For GUI
+
+OpenCV (cv2): For video processing (LSB method)
+
+ffmpeg-python: For handling video metadata
+
+numpy: For pixel array manipulations
