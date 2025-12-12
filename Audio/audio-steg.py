@@ -3,11 +3,12 @@ from tkinter import ttk, filedialog, messagebox
 import subprocess
 import os
 import webbrowser
+import sys
 
 # ========================= UPDATE THESE PATHS ONLY =========================
 TOOL_FOLDER_MP3STEGO = r"D:\BFCAI\4th\Semester 7\Steganography\Project\Audio\MP3Stego_1_1_19\MP3Stego"
 TOOL_STEGHIDE = r"D:\BFCAI\4th\Semester 7\Steganography\Project\Audio\steghide\steghide.exe"
-MAIN_PAGE_PATH = r"D:\BFCAI\4th\Semester 7\Steganography\Project\main_page.html"
+MAIN_PAGE_PATH = r"D:\BFCAI\4th\Semester 7\Steganography\stegano_framework\stegano-framework.py"
 # ===========================================================================
 
 os.chdir(TOOL_FOLDER_MP3STEGO)  # Default for MP3Stego Encode/Decode.exe
@@ -280,9 +281,16 @@ class MP3StegoApp:
                    style="Accent.TButton", width=30).pack(pady=30)
 
     def go_back(self):
-        if os.path.exists(MAIN_PAGE_PATH):
-            webbrowser.open(MAIN_PAGE_PATH)
-        self.root.destroy()
+     if os.path.exists(MAIN_PAGE_PATH):
+        try:
+            
+            subprocess.Popen([sys.executable, MAIN_PAGE_PATH])
+        except Exception as e:
+            messagebox.showerror("Error", f"Could not open main page:\n{e}")
+     else:
+        messagebox.showwarning("Not Found", f"Main page not found:\n{MAIN_PAGE_PATH}")
+    
+     self.root.destroy()  
 
 # ========================= RUN =========================
 if __name__ == "__main__":

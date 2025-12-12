@@ -156,8 +156,8 @@ class StegoGUI:
             back_btn = tk.Button(tab, text="⬅ Back", bg="#333", fg="white",
                                  font=("Arial", 12), width=10,
                                  command=lambda r=root: subprocess.Popen(
-                                     ["python3", "/home/mohamed/stego/final/gui.py"]
-                                 ) or r.destroy())
+                                     ["python3", "D:/BFCAI/4th/Semester 7/Steganography/stegano_framework/stegano-framework.py"]
+                                 ) and root.destroy())
             back_btn.pack(pady=5)
 
         # Initialize Tabs

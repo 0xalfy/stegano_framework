@@ -66,20 +66,20 @@ class App(tk.Tk):
 
 
     def open_image_page(self):
-        subprocess.Popen(["python", r"C:\Users\gonam\OneDrive\Desktop\stegano_framework\Image\img-stegano2.py"])
+        subprocess.Popen(["python", r"D:\BFCAI\4th\Semester 7\Steganography\stegano_framework\Image\img-stegano2.py"])
         self.destroy()
 
 
     def open_audio_page(self):
-        subprocess.Popen(["python", r"D:\BFCAI\4th\Semester 7\Steganography\Project\Image\img-stegano2.py"])
+        subprocess.Popen(["python", r"D:\BFCAI\4th\Semester 7\Steganography\stegano_framework\Audio\audio-steg.py"])
         self.destroy()
 
     def open_video_page(self):
-        subprocess.Popen(["python", r"D:\BFCAI\4th\Semester 7\Steganography\Project\Image\img-stegano2.py"])
+        subprocess.Popen(["python", r"D:\BFCAI\4th\Semester 7\Steganography\stegano_framework\video\stego_video.py"])
         self.destroy()
 
     def open_text_page(self):
-        subprocess.Popen(["python", r"C:\Users\gonam\OneDrive\Desktop\tools\TXT-Stegano.py"])
+        subprocess.Popen(["python", r"D:\BFCAI\4th\Semester 7\Steganography\stegano_framework\TXT-Stegano\TXT-Stegano.py"])
         self.destroy()
 
 
