@@ -1,0 +1,31 @@
+hide data and files in MP3
+
+- the tool i used is MP3stego
+
+Using ‘Parity Coding’ technique.
+
+MP3Stego will hide information in MP3 files during the compression process.
+
+The data is first compressed, encrypted and then hidden in the MP3 bit stream.
+
+MP3Stego implemented in ‘C’. 
+
+MP3Stego-Tool also similar to ‘steghide-Tool’ where we will deal with ‘CLI’.
+
+
+To hide files in ‘.mp3’ file we will use this command
+encode -E message.txt -P pass carrier.wav outFile.mp3
+
+
+To extract secret file from ‘.mp3’ file we will use this command
+decode -X -P pass outFile.mp3
+
+
+
+-------------------
+-> also use LSB technique with steghide tool 
+
+steghide embed -cf carrierFile.wav -ef embededFile.txt -p “password”
+
+
+steghide extract -sf carrierFile.wav -p “password”
