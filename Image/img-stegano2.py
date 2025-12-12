@@ -225,7 +225,7 @@ def on_tab_change(event):
     tab_text = tab_control.tab(selected_tab, "text")
     if tab_text == "Back":
         root.destroy()
-        subprocess.run(["python", r"D:\BFCAI\4th\Semester 7\Steganography\Project\stegano-framework.py"])
+        subprocess.run(["python", r"C:\Users\gonam\OneDrive\Desktop\stegano_framework\stegano-framework.py"])
 tab_control.bind("<<NotebookTabChanged>>", on_tab_change)
 # ---------------- Launch GUI ----------------
 root.mainloop()

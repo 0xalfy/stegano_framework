@@ -66,7 +66,7 @@ class App(tk.Tk):
 
 
     def open_image_page(self):
-        subprocess.Popen(["python", r"D:\BFCAI\4th\Semester 7\Steganography\Project\Image\img-stegano2.py"])
+        subprocess.Popen(["python", r"C:\Users\gonam\OneDrive\Desktop\stegano_framework\Image\img-stegano2.py"])
         self.destroy()
 
 
@@ -79,7 +79,7 @@ class App(tk.Tk):
         self.destroy()
 
     def open_text_page(self):
-        subprocess.Popen(["python", r"D:\BFCAI\4th\Semester 7\Steganography\Project\Image\img-stegano2.py"])
+        subprocess.Popen(["python", r"C:\Users\gonam\OneDrive\Desktop\tools\TXT-Stegano.py"])
         self.destroy()
 
 
